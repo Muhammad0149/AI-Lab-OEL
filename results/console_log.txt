@@ -1,0 +1,152 @@
+==============================================================================
+CS-370 OEL - Autonomous Delivery Agent   |   Muhammad Bin Aaqil (000000466455) | BESE 29 C | CS-370 AI
+==============================================================================
+Instance: {"instance_id": "94656f99", "grid_size": 38, "terrain_cost": {"road": 3, "grass": 6, "mud": 8, "ford": 9}, "obstacle_density": 0.234, "start": [19, 27], "delivery_stops": [[17, 25], [23, 10], [23, 27]], "adversary": "interceptor", "slip_probability": 0.1, "adversary_search_depth": 3, "twists": ["one_way_streets", "toll_gates_budget"]}
+City with twists: {"grid_size": 38, "terrain_cost": {"road": 3.0, "grass": 6.0, "mud": 8.0, "ford": 9.0}, "start": [19, 27], "stops": [[17, 25], [23, 10], [23, 27]], "oneway_rows": 8, "oneway_cols": 8, "toll_gates": 33, "budget": 2, "alpha": 0.1, "free_cells": 1104}
+
+== A.1 Cost map: vectorised NumPy vs Python loop ==   [Muhammad Bin Aaqil (000000466455)]
+grid       loop_ms  vectorised_ms  speedup  identical
+38x38      0.085    0.0032         26.5     True     
+100x100    0.617    0.0126         48.9     True     
+300x300    5.375    0.1069         50.3     True     
+1000x1000  65.346   3.571          18.3     True     
+
+== A.4 Simple reflex agent ==   [Muhammad Bin Aaqil (000000466455)]
+{"outcome": "loop", "steps_before_failure": 4, "loop_cells": [[17, 27], [16, 27], [17, 27]], "remaining_stops": [[17, 25], [23, 10], [23, 27]]}
+
+== B.1 All algorithms on the instance ==   [Muhammad Bin Aaqil (000000466455)]
+algo          status  cost   steps  expanded  generated  max_stored  runtime_s  peak_kb  gap_to_opt_%
+BFS           found   228.3  37     3368      9156       3564        0.0045     264.9    2.47        
+UCS           found   222.8  37     3058      8343       3471        0.0056     615.8    0.0         
+DLS           found   831.8  114    30254     83310      5728        0.0487     705.1    273.34      
+IDS           found   228.3  37     176663    494365     3517        0.2731     308.0    2.47        
+Greedy (PDT)  found   231.6  37     38        121        124         0.0002     8.5      3.95        
+A* (PDT)      found   222.8  37     92        277        185         0.0002     20.9     0.0         
+
+== B.3 Own heuristic vs baselines (A*, instance) ==   [Muhammad Bin Aaqil (000000466455)]
+heuristic                  h(start)  h(start)/C*  cost   expanded  max_stored  runtime_ms  peak_kb
+PDT (own)                  205.8     0.924        222.8  92        185         0.3         20.9   
+Manhattan-nearest x cmin   12.0      0.054        222.8  1946      2267        5.14        354.9  
+Manhattan-farthest x cmin  63.0      0.283        222.8  1418      1741        3.42        343.3  
+
+== B.3 Consistency (exhaustive) and admissibility (sampled h*) tests ==   [Muhammad Bin Aaqil (000000466455)]
+heuristic                            edges_checked  consistency_violations  admissibility_samples  h>h*_cases  mean_h/h*
+PDT (own)                            23320          0                       40                     0           0.953    
+Manhattan-nearest x cmin             23320          0                       40                     0           0.299    
+Manhattan-farthest x cmin            23320          0                       40                     0           0.392    
+Sum-Manhattan x mean (inadmissible)  23320          6227                    40                     22          1.046    
+
+== B.4 Faster but inadmissible searches return worse plans ==   [Muhammad Bin Aaqil (000000466455)]
+search                           cost   gap  gap_%  expanded  runtime_ms
+A* PDT (admissible)              222.8  0.0  0.0    92        0.29      
+A* Sum-Manhattan (inadmissible)  226.1  3.3  1.48   212       0.93      
+Weighted A* 2 x Manhattan        226.1  3.3  1.48   1353      3.82      
+Weighted A* 3 x Manhattan        229.4  6.6  2.96   1145      2.97      
+Greedy PDT                       231.6  8.8  3.95   38        0.1       
+
+== B.5 IDS with a bounded transposition table vs A* with the same node limit ==   [Muhammad Bin Aaqil (000000466455)]
+memory_limit_nodes  IDS_status  IDS_expanded  IDS_max_stored  IDS_time_s  A*(Manh)_status  A*(Manh)_stored  A*(PDT)_status  A*(PDT)_stored
+none                found       176663        3517            0.28        found            2267             found           185           
+3000                found       179489        3037            0.28        found            2267             found           185           
+2000                found       1222695       2037            1.98        memory_limit     2001             found           185           
+1000                node_limit  3000000       1034            4.53        memory_limit     1002             found           185           
+500                 node_limit  3000000       529             4.44        memory_limit     501              found           185           
+200                 node_limit  3000000       225             4.27        memory_limit     204              found           185           
+
+== B.5 Pure tree IDS (memory O(depth)) vs A* on sub-goals along the route ==   [Muhammad Bin Aaqil (000000466455)]
+route_step  goal_depth(BFS)  IDS-tree_status  IDS-tree_expanded  IDS-tree_max_stored  IDS-tree_time_s  IDS-table_expanded  IDS-table_max_stored  A*_expanded  A*_max_stored
+8           4                found            23                 4                    0.0              22                  17                    4            16           
+12          8                found            190                8                    0.0              145                 67                    9            29           
+16          6                found            69                 6                    0.0              59                  29                    6            24           
+20          8                found            209                8                    0.0              157                 80                    8            28           
+24          10               found            679                10                   0.001            368                 131                   11           29           
+28          14               found            10196              14                   0.015            1526                249                   15           45           
+32          18               found            154176             18                   0.199            4313                379                   19           59           
+
+== C.4 Ablation of the own heuristic (instance) ==   [Muhammad Bin Aaqil (000000466455)]
+variant                      h(start)/C*  expanded  cost   consistency_violations
+PDT full                     0.924        92        222.8  0                     
+- payload weighting          0.803        149       222.8  0                     
+- tour (next stop only)      0.152        1091      222.8  0                     
+- Dijkstra legs (Manhattan)  0.451        919       222.8  0                     
+- tolls in legs              0.901        116       222.8  0                     
+
+== B.2 How each twist changes the optimal plan (A* PDT) ==   [Muhammad Bin Aaqil (000000466455)]
+variant              cost   steps  tolls_paid  states_expanded  stop_order
+no twists            167.0  33     0           42               0-2-1     
+one-way only         174.0  33     0           37               0-2-1     
+tolls, no budget     172.0  33     5           42               0-2-1     
+tolls + budget only  189.0  37     0           110              0-2-1     
+payload drag only    192.1  33     0           42               0-2-1     
+all three twists     222.8  37     0           92               0-2-1     
+  scenario instance: n=38 stops=3 C*=222.8  [Muhammad Bin Aaqil (000000466455)]
+  scenario s01: n=19 stops=5 C*=264.1  [Muhammad Bin Aaqil (000000466455)]
+  scenario s02: n=14 stops=3 C*=125.8  [Muhammad Bin Aaqil (000000466455)]
+  scenario s03: n=14 stops=4 C*=277.1  [Muhammad Bin Aaqil (000000466455)]
+  scenario s04: n=17 stops=4 C*=347.3  [Muhammad Bin Aaqil (000000466455)]
+  scenario s05: n=14 stops=5 C*=314.8  [Muhammad Bin Aaqil (000000466455)]
+  scenario s06: n=18 stops=4 C*=312.2  [Muhammad Bin Aaqil (000000466455)]
+  scenario s07: n=19 stops=5 C*=375.8  [Muhammad Bin Aaqil (000000466455)]
+  scenario s08: n=14 stops=5 C*=274.7  [Muhammad Bin Aaqil (000000466455)]
+  scenario s09: n=14 stops=5 C*=363.4  [Muhammad Bin Aaqil (000000466455)]
+  scenario s10: n=18 stops=3 C*=168.0  [Muhammad Bin Aaqil (000000466455)]
+  scenario s11: n=15 stops=4 C*=219.2  [Muhammad Bin Aaqil (000000466455)]
+  scenario s12: n=14 stops=3 C*=198.8  [Muhammad Bin Aaqil (000000466455)]
+  scenario s13: n=14 stops=3 C*=153.8  [Muhammad Bin Aaqil (000000466455)]
+  scenario s14: n=16 stops=4 C*=365.6  [Muhammad Bin Aaqil (000000466455)]
+  scenario s15: n=14 stops=3 C*=216.0  [Muhammad Bin Aaqil (000000466455)]
+  scenario s16: n=15 stops=3 C*=169.0  [Muhammad Bin Aaqil (000000466455)]
+  scenario s17: n=19 stops=5 C*=156.5  [Muhammad Bin Aaqil (000000466455)]
+  scenario s18: n=18 stops=3 C*=142.4  [Muhammad Bin Aaqil (000000466455)]
+  scenario s19: n=15 stops=4 C*=186.0  [Muhammad Bin Aaqil (000000466455)]
+  scenario s20: n=16 stops=3 C*=69.9  [Muhammad Bin Aaqil (000000466455)]
+
+== C.2 Instance + 20 random scenarios ==   [Muhammad Bin Aaqil (000000466455)]
+scenario  n   stops  budget  optimal_cost  A*_expanded  UCS_expanded  IDS_status
+instance  38  3      2       222.8         92           3058          found     
+s01       19  5      0       264.1         53           3606          found     
+s02       14  3      0       125.8         17           491           found     
+s03       14  4      3       277.1         41           986           found     
+s04       17  4      2       347.3         55           1891          found     
+s05       14  5      1       314.8         47           1724          found     
+s06       18  4      0       312.2         55           2119          found     
+s07       19  5      4       375.8         81           12590         found     
+s08       14  5      5       274.7         101          3104          found     
+s09       14  5      5       363.4         90           7746          found     
+s10       18  3      0       168.0         29           1015          found     
+s11       15  4      0       219.2         39           1476          found     
+s12       14  3      0       198.8         32           342           found     
+s13       14  3      0       153.8         31           551           found     
+s14       16  4      1       365.6         77           1997          found     
+s15       14  3      0       216.0         31           416           found     
+s16       15  3      7       169.0         45           3402          found     
+s17       19  5      0       156.5         25           3594          found     
+s18       18  3      2       142.4         42           645           found     
+s19       15  4      0       186.0         29           1968          found     
+s20       16  3      0       69.9          13           175           found     
+
+== C.2 Mean ± 95% CI over 21 cities (instance + 20) ==   [Muhammad Bin Aaqil (000000466455)]
+algorithm     solved  path_cost     cost/optimal   nodes_expanded   runtime_ms       peak_memory_kb
+BFS           21/21   251.4 ± 43.4  1.074 ± 0.025  2719 ± 1557      3.04 ± 1.73      218.0 ± 149.2 
+UCS           21/21   234.4 ± 40.2  1.000 ± 0.000  2519 ± 1312      4.58 ± 2.49      509.3 ± 297.7 
+DLS           18/21   354.9 ± 64.4  1.861 ± 0.455  11291 ± 7905     16.36 ± 11.51    208.3 ± 150.9 
+IDS           21/21   251.4 ± 43.4  1.074 ± 0.025  155473 ± 116239  233.01 ± 176.40  241.6 ± 161.2 
+Greedy (PDT)  21/21   247.7 ± 42.2  1.059 ± 0.016  38 ± 7           0.18 ± 0.02      10.2 ± 1.6    
+A* (PDT)      21/21   234.4 ± 40.2  1.000 ± 0.000  49 ± 12          0.12 ± 0.03      12.8 ± 2.8    
+
+== B.3/C.2 Heuristics over 21 cities, mean ± 95% CI ==   [Muhammad Bin Aaqil (000000466455)]
+heuristic (A*)                nodes_expanded  cost_gap_%   runtime_ms 
+PDT (own)                     49 ± 12         0.00 ± 0.00  0.18 ± 0.04
+Manhattan-nearest x cmin      1957 ± 1081     0.00 ± 0.00  5.38 ± 3.54
+Manhattan-farthest x cmin     1542 ± 850      0.00 ± 0.00  3.98 ± 2.42
+Sum-Manhattan (inadmissible)  263 ± 97        7.67 ± 4.38  0.74 ± 0.26
+
+== C.4 Ablation over 21 cities, mean ± 95% CI ==   [Muhammad Bin Aaqil (000000466455)]
+variant                      nodes_expanded  h(start)/C*  
+PDT full                     49 ± 12         0.986 ± 0.011
+- payload weighting          155 ± 53        0.804 ± 0.017
+- tour (next stop only)      1362 ± 794      0.243 ± 0.055
+- Dijkstra legs (Manhattan)  882 ± 414       0.474 ± 0.047
+- tolls in legs              63 ± 20         0.971 ± 0.018
+
+Done in 62.7 s. Tables and figures are in results/   [Muhammad Bin Aaqil (000000466455)]

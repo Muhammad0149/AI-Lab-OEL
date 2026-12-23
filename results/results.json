@@ -1,0 +1,670 @@
+{
+  "stamp": "Muhammad Bin Aaqil (000000466455) | BESE 29 C | CS-370 AI",
+  "overrides": {},
+  "instance": {
+    "instance_id": "94656f99",
+    "grid_size": 38,
+    "terrain_cost": {
+      "road": 3,
+      "grass": 6,
+      "mud": 8,
+      "ford": 9
+    },
+    "obstacle_density": 0.234,
+    "start": [
+      19,
+      27
+    ],
+    "delivery_stops": [
+      [
+        17,
+        25
+      ],
+      [
+        23,
+        10
+      ],
+      [
+        23,
+        27
+      ]
+    ],
+    "adversary": "interceptor",
+    "slip_probability": 0.1,
+    "adversary_search_depth": 3,
+    "twists": [
+      "one_way_streets",
+      "toll_gates_budget"
+    ]
+  },
+  "city": {
+    "grid_size": 38,
+    "terrain_cost": {
+      "road": 3.0,
+      "grass": 6.0,
+      "mud": 8.0,
+      "ford": 9.0
+    },
+    "start": [
+      19,
+      27
+    ],
+    "stops": [
+      [
+        17,
+        25
+      ],
+      [
+        23,
+        10
+      ],
+      [
+        23,
+        27
+      ]
+    ],
+    "oneway_rows": 8,
+    "oneway_cols": 8,
+    "toll_gates": 33,
+    "budget": 2,
+    "alpha": 0.1,
+    "free_cells": 1104
+  },
+  "costmap_speed": [
+    {
+      "grid": "38x38",
+      "loop_ms": 0.085,
+      "vectorised_ms": 0.0032,
+      "speedup": 26.5,
+      "identical": true
+    },
+    {
+      "grid": "100x100",
+      "loop_ms": 0.617,
+      "vectorised_ms": 0.0126,
+      "speedup": 48.9,
+      "identical": true
+    },
+    {
+      "grid": "300x300",
+      "loop_ms": 5.375,
+      "vectorised_ms": 0.1069,
+      "speedup": 50.3,
+      "identical": true
+    },
+    {
+      "grid": "1000x1000",
+      "loop_ms": 65.346,
+      "vectorised_ms": 3.571,
+      "speedup": 18.3,
+      "identical": true
+    }
+  ],
+  "reflex": {
+    "outcome": "loop",
+    "steps_before_failure": 4,
+    "loop_cells": [
+      [
+        17,
+        27
+      ],
+      [
+        16,
+        27
+      ],
+      [
+        17,
+        27
+      ]
+    ],
+    "remaining_stops": [
+      [
+        17,
+        25
+      ],
+      [
+        23,
+        10
+      ],
+      [
+        23,
+        27
+      ]
+    ]
+  },
+  "instance_algorithms": [
+    {
+      "algo": "BFS",
+      "status": "found",
+      "cost": 228.3,
+      "steps": 37,
+      "expanded": 3368,
+      "generated": 9156,
+      "max_stored": 3564,
+      "runtime_s": 0.0045,
+      "peak_kb": 264.9,
+      "gap_to_opt_%": 2.47
+    },
+    {
+      "algo": "UCS",
+      "status": "found",
+      "cost": 222.8,
+      "steps": 37,
+      "expanded": 3058,
+      "generated": 8343,
+      "max_stored": 3471,
+      "runtime_s": 0.0056,
+      "peak_kb": 615.8,
+      "gap_to_opt_%": 0.0
+    },
+    {
+      "algo": "DLS",
+      "status": "found",
+      "cost": 831.8,
+      "steps": 114,
+      "expanded": 30254,
+      "generated": 83310,
+      "max_stored": 5728,
+      "runtime_s": 0.0487,
+      "peak_kb": 705.1,
+      "gap_to_opt_%": 273.34
+    },
+    {
+      "algo": "IDS",
+      "status": "found",
+      "cost": 228.3,
+      "steps": 37,
+      "expanded": 176663,
+      "generated": 494365,
+      "max_stored": 3517,
+      "runtime_s": 0.2731,
+      "peak_kb": 308.0,
+      "gap_to_opt_%": 2.47
+    },
+    {
+      "algo": "Greedy (PDT)",
+      "status": "found",
+      "cost": 231.6,
+      "steps": 37,
+      "expanded": 38,
+      "generated": 121,
+      "max_stored": 124,
+      "runtime_s": 0.0002,
+      "peak_kb": 8.5,
+      "gap_to_opt_%": 3.95
+    },
+    {
+      "algo": "A* (PDT)",
+      "status": "found",
+      "cost": 222.8,
+      "steps": 37,
+      "expanded": 92,
+      "generated": 277,
+      "max_stored": 185,
+      "runtime_s": 0.0002,
+      "peak_kb": 20.9,
+      "gap_to_opt_%": 0.0
+    }
+  ],
+  "optimal_cost": 222.80000000000004,
+  "heuristics_instance": [
+    {
+      "heuristic": "PDT (own)",
+      "h(start)": 205.8,
+      "h(start)/C*": 0.924,
+      "cost": 222.8,
+      "expanded": 92,
+      "max_stored": 185,
+      "runtime_ms": 0.3,
+      "peak_kb": 20.9
+    },
+    {
+      "heuristic": "Manhattan-nearest x cmin",
+      "h(start)": 12.0,
+      "h(start)/C*": 0.054,
+      "cost": 222.8,
+      "expanded": 1946,
+      "max_stored": 2267,
+      "runtime_ms": 5.14,
+      "peak_kb": 354.9
+    },
+    {
+      "heuristic": "Manhattan-farthest x cmin",
+      "h(start)": 63.0,
+      "h(start)/C*": 0.283,
+      "cost": 222.8,
+      "expanded": 1418,
+      "max_stored": 1741,
+      "runtime_ms": 3.42,
+      "peak_kb": 343.3
+    }
+  ],
+  "consistency": [
+    {
+      "heuristic": "PDT (own)",
+      "edges_checked": 23320,
+      "consistency_violations": 0,
+      "admissibility_samples": 40,
+      "h>h*_cases": 0,
+      "mean_h/h*": 0.953
+    },
+    {
+      "heuristic": "Manhattan-nearest x cmin",
+      "edges_checked": 23320,
+      "consistency_violations": 0,
+      "admissibility_samples": 40,
+      "h>h*_cases": 0,
+      "mean_h/h*": 0.299
+    },
+    {
+      "heuristic": "Manhattan-farthest x cmin",
+      "edges_checked": 23320,
+      "consistency_violations": 0,
+      "admissibility_samples": 40,
+      "h>h*_cases": 0,
+      "mean_h/h*": 0.392
+    },
+    {
+      "heuristic": "Sum-Manhattan x mean (inadmissible)",
+      "edges_checked": 23320,
+      "consistency_violations": 6227,
+      "admissibility_samples": 40,
+      "h>h*_cases": 22,
+      "mean_h/h*": 1.046
+    }
+  ],
+  "inadmissible": [
+    {
+      "search": "A* PDT (admissible)",
+      "cost": 222.8,
+      "gap": 0.0,
+      "gap_%": 0.0,
+      "expanded": 92,
+      "runtime_ms": 0.29
+    },
+    {
+      "search": "A* Sum-Manhattan (inadmissible)",
+      "cost": 226.1,
+      "gap": 3.3,
+      "gap_%": 1.48,
+      "expanded": 212,
+      "runtime_ms": 0.93
+    },
+    {
+      "search": "Weighted A* 2 x Manhattan",
+      "cost": 226.1,
+      "gap": 3.3,
+      "gap_%": 1.48,
+      "expanded": 1353,
+      "runtime_ms": 3.82
+    },
+    {
+      "search": "Weighted A* 3 x Manhattan",
+      "cost": 229.4,
+      "gap": 6.6,
+      "gap_%": 2.96,
+      "expanded": 1145,
+      "runtime_ms": 2.97
+    },
+    {
+      "search": "Greedy PDT",
+      "cost": 231.6,
+      "gap": 8.8,
+      "gap_%": 3.95,
+      "expanded": 38,
+      "runtime_ms": 0.1
+    }
+  ],
+  "ids_memory": [
+    {
+      "memory_limit_nodes": "none",
+      "IDS_status": "found",
+      "IDS_expanded": 176663,
+      "IDS_max_stored": 3517,
+      "IDS_time_s": 0.28,
+      "A*(Manh)_status": "found",
+      "A*(Manh)_stored": 2267,
+      "A*(PDT)_status": "found",
+      "A*(PDT)_stored": 185
+    },
+    {
+      "memory_limit_nodes": 3000,
+      "IDS_status": "found",
+      "IDS_expanded": 179489,
+      "IDS_max_stored": 3037,
+      "IDS_time_s": 0.28,
+      "A*(Manh)_status": "found",
+      "A*(Manh)_stored": 2267,
+      "A*(PDT)_status": "found",
+      "A*(PDT)_stored": 185
+    },
+    {
+      "memory_limit_nodes": 2000,
+      "IDS_status": "found",
+      "IDS_expanded": 1222695,
+      "IDS_max_stored": 2037,
+      "IDS_time_s": 1.98,
+      "A*(Manh)_status": "memory_limit",
+      "A*(Manh)_stored": 2001,
+      "A*(PDT)_status": "found",
+      "A*(PDT)_stored": 185
+    },
+    {
+      "memory_limit_nodes": 1000,
+      "IDS_status": "node_limit",
+      "IDS_expanded": 3000000,
+      "IDS_max_stored": 1034,
+      "IDS_time_s": 4.53,
+      "A*(Manh)_status": "memory_limit",
+      "A*(Manh)_stored": 1002,
+      "A*(PDT)_status": "found",
+      "A*(PDT)_stored": 185
+    },
+    {
+      "memory_limit_nodes": 500,
+      "IDS_status": "node_limit",
+      "IDS_expanded": 3000000,
+      "IDS_max_stored": 529,
+      "IDS_time_s": 4.44,
+      "A*(Manh)_status": "memory_limit",
+      "A*(Manh)_stored": 501,
+      "A*(PDT)_status": "found",
+      "A*(PDT)_stored": 185
+    },
+    {
+      "memory_limit_nodes": 200,
+      "IDS_status": "node_limit",
+      "IDS_expanded": 3000000,
+      "IDS_max_stored": 225,
+      "IDS_time_s": 4.27,
+      "A*(Manh)_status": "memory_limit",
+      "A*(Manh)_stored": 204,
+      "A*(PDT)_status": "found",
+      "A*(PDT)_stored": 185
+    }
+  ],
+  "ids_tree": [
+    {
+      "route_step": 8,
+      "goal_depth(BFS)": 4,
+      "IDS-tree_status": "found",
+      "IDS-tree_expanded": 23,
+      "IDS-tree_max_stored": 4,
+      "IDS-tree_time_s": 0.0,
+      "IDS-table_expanded": 22,
+      "IDS-table_max_stored": 17,
+      "A*_expanded": 4,
+      "A*_max_stored": 16
+    },
+    {
+      "route_step": 12,
+      "goal_depth(BFS)": 8,
+      "IDS-tree_status": "found",
+      "IDS-tree_expanded": 190,
+      "IDS-tree_max_stored": 8,
+      "IDS-tree_time_s": 0.0,
+      "IDS-table_expanded": 145,
+      "IDS-table_max_stored": 67,
+      "A*_expanded": 9,
+      "A*_max_stored": 29
+    },
+    {
+      "route_step": 16,
+      "goal_depth(BFS)": 6,
+      "IDS-tree_status": "found",
+      "IDS-tree_expanded": 69,
+      "IDS-tree_max_stored": 6,
+      "IDS-tree_time_s": 0.0,
+      "IDS-table_expanded": 59,
+      "IDS-table_max_stored": 29,
+      "A*_expanded": 6,
+      "A*_max_stored": 24
+    },
+    {
+      "route_step": 20,
+      "goal_depth(BFS)": 8,
+      "IDS-tree_status": "found",
+      "IDS-tree_expanded": 209,
+      "IDS-tree_max_stored": 8,
+      "IDS-tree_time_s": 0.0,
+      "IDS-table_expanded": 157,
+      "IDS-table_max_stored": 80,
+      "A*_expanded": 8,
+      "A*_max_stored": 28
+    },
+    {
+      "route_step": 24,
+      "goal_depth(BFS)": 10,
+      "IDS-tree_status": "found",
+      "IDS-tree_expanded": 679,
+      "IDS-tree_max_stored": 10,
+      "IDS-tree_time_s": 0.001,
+      "IDS-table_expanded": 368,
+      "IDS-table_max_stored": 131,
+      "A*_expanded": 11,
+      "A*_max_stored": 29
+    },
+    {
+      "route_step": 28,
+      "goal_depth(BFS)": 14,
+      "IDS-tree_status": "found",
+      "IDS-tree_expanded": 10196,
+      "IDS-tree_max_stored": 14,
+      "IDS-tree_time_s": 0.015,
+      "IDS-table_expanded": 1526,
+      "IDS-table_max_stored": 249,
+      "A*_expanded": 15,
+      "A*_max_stored": 45
+    },
+    {
+      "route_step": 32,
+      "goal_depth(BFS)": 18,
+      "IDS-tree_status": "found",
+      "IDS-tree_expanded": 154176,
+      "IDS-tree_max_stored": 18,
+      "IDS-tree_time_s": 0.199,
+      "IDS-table_expanded": 4313,
+      "IDS-table_max_stored": 379,
+      "A*_expanded": 19,
+      "A*_max_stored": 59
+    }
+  ],
+  "ablation_instance": [
+    {
+      "variant": "PDT full",
+      "h(start)/C*": 0.924,
+      "expanded": 92,
+      "cost": 222.8,
+      "consistency_violations": 0
+    },
+    {
+      "variant": "- payload weighting",
+      "h(start)/C*": 0.803,
+      "expanded": 149,
+      "cost": 222.8,
+      "consistency_violations": 0
+    },
+    {
+      "variant": "- tour (next stop only)",
+      "h(start)/C*": 0.152,
+      "expanded": 1091,
+      "cost": 222.8,
+      "consistency_violations": 0
+    },
+    {
+      "variant": "- Dijkstra legs (Manhattan)",
+      "h(start)/C*": 0.451,
+      "expanded": 919,
+      "cost": 222.8,
+      "consistency_violations": 0
+    },
+    {
+      "variant": "- tolls in legs",
+      "h(start)/C*": 0.901,
+      "expanded": 116,
+      "cost": 222.8,
+      "consistency_violations": 0
+    }
+  ],
+  "twist_effect": [
+    {
+      "variant": "no twists",
+      "cost": 167.0,
+      "steps": 33,
+      "tolls_paid": 0,
+      "states_expanded": 42,
+      "stop_order": "0-2-1"
+    },
+    {
+      "variant": "one-way only",
+      "cost": 174.0,
+      "steps": 33,
+      "tolls_paid": 0,
+      "states_expanded": 37,
+      "stop_order": "0-2-1"
+    },
+    {
+      "variant": "tolls, no budget",
+      "cost": 172.0,
+      "steps": 33,
+      "tolls_paid": 5,
+      "states_expanded": 42,
+      "stop_order": "0-2-1"
+    },
+    {
+      "variant": "tolls + budget only",
+      "cost": 189.0,
+      "steps": 37,
+      "tolls_paid": 0,
+      "states_expanded": 110,
+      "stop_order": "0-2-1"
+    },
+    {
+      "variant": "payload drag only",
+      "cost": 192.1,
+      "steps": 33,
+      "tolls_paid": 0,
+      "states_expanded": 42,
+      "stop_order": "0-2-1"
+    },
+    {
+      "variant": "all three twists",
+      "cost": 222.8,
+      "steps": 37,
+      "tolls_paid": 0,
+      "states_expanded": 92,
+      "stop_order": "0-2-1"
+    }
+  ],
+  "scenario_algorithms": [
+    {
+      "algorithm": "BFS",
+      "solved": "21/21",
+      "path_cost": "251.4 \u00b1 43.4",
+      "cost/optimal": "1.074 \u00b1 0.025",
+      "nodes_expanded": "2719 \u00b1 1557",
+      "runtime_ms": "3.04 \u00b1 1.73",
+      "peak_memory_kb": "218.0 \u00b1 149.2"
+    },
+    {
+      "algorithm": "UCS",
+      "solved": "21/21",
+      "path_cost": "234.4 \u00b1 40.2",
+      "cost/optimal": "1.000 \u00b1 0.000",
+      "nodes_expanded": "2519 \u00b1 1312",
+      "runtime_ms": "4.58 \u00b1 2.49",
+      "peak_memory_kb": "509.3 \u00b1 297.7"
+    },
+    {
+      "algorithm": "DLS",
+      "solved": "18/21",
+      "path_cost": "354.9 \u00b1 64.4",
+      "cost/optimal": "1.861 \u00b1 0.455",
+      "nodes_expanded": "11291 \u00b1 7905",
+      "runtime_ms": "16.36 \u00b1 11.51",
+      "peak_memory_kb": "208.3 \u00b1 150.9"
+    },
+    {
+      "algorithm": "IDS",
+      "solved": "21/21",
+      "path_cost": "251.4 \u00b1 43.4",
+      "cost/optimal": "1.074 \u00b1 0.025",
+      "nodes_expanded": "155473 \u00b1 116239",
+      "runtime_ms": "233.01 \u00b1 176.40",
+      "peak_memory_kb": "241.6 \u00b1 161.2"
+    },
+    {
+      "algorithm": "Greedy (PDT)",
+      "solved": "21/21",
+      "path_cost": "247.7 \u00b1 42.2",
+      "cost/optimal": "1.059 \u00b1 0.016",
+      "nodes_expanded": "38 \u00b1 7",
+      "runtime_ms": "0.18 \u00b1 0.02",
+      "peak_memory_kb": "10.2 \u00b1 1.6"
+    },
+    {
+      "algorithm": "A* (PDT)",
+      "solved": "21/21",
+      "path_cost": "234.4 \u00b1 40.2",
+      "cost/optimal": "1.000 \u00b1 0.000",
+      "nodes_expanded": "49 \u00b1 12",
+      "runtime_ms": "0.12 \u00b1 0.03",
+      "peak_memory_kb": "12.8 \u00b1 2.8"
+    }
+  ],
+  "scenario_heuristics": [
+    {
+      "heuristic (A*)": "PDT (own)",
+      "nodes_expanded": "49 \u00b1 12",
+      "cost_gap_%": "0.00 \u00b1 0.00",
+      "runtime_ms": "0.18 \u00b1 0.04"
+    },
+    {
+      "heuristic (A*)": "Manhattan-nearest x cmin",
+      "nodes_expanded": "1957 \u00b1 1081",
+      "cost_gap_%": "0.00 \u00b1 0.00",
+      "runtime_ms": "5.38 \u00b1 3.54"
+    },
+    {
+      "heuristic (A*)": "Manhattan-farthest x cmin",
+      "nodes_expanded": "1542 \u00b1 850",
+      "cost_gap_%": "0.00 \u00b1 0.00",
+      "runtime_ms": "3.98 \u00b1 2.42"
+    },
+    {
+      "heuristic (A*)": "Sum-Manhattan (inadmissible)",
+      "nodes_expanded": "263 \u00b1 97",
+      "cost_gap_%": "7.67 \u00b1 4.38",
+      "runtime_ms": "0.74 \u00b1 0.26"
+    }
+  ],
+  "scenario_ablation": [
+    {
+      "variant": "PDT full",
+      "nodes_expanded": "49 \u00b1 12",
+      "h(start)/C*": "0.986 \u00b1 0.011"
+    },
+    {
+      "variant": "- payload weighting",
+      "nodes_expanded": "155 \u00b1 53",
+      "h(start)/C*": "0.804 \u00b1 0.017"
+    },
+    {
+      "variant": "- tour (next stop only)",
+      "nodes_expanded": "1362 \u00b1 794",
+      "h(start)/C*": "0.243 \u00b1 0.055"
+    },
+    {
+      "variant": "- Dijkstra legs (Manhattan)",
+      "nodes_expanded": "882 \u00b1 414",
+      "h(start)/C*": "0.474 \u00b1 0.047"
+    },
+    {
+      "variant": "- tolls in legs",
+      "nodes_expanded": "63 \u00b1 20",
+      "h(start)/C*": "0.971 \u00b1 0.018"
+    }
+  ],
+  "n_cities": 21,
+  "total_runtime_s": 62.7
+}
