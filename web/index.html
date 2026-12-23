@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OEL Autonomous Delivery Agent</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Autonomous Delivery Agent <span class="badge" id="instBadge">OEL</span></h1>
+      <div class="stamp" id="stamp"></div>
+    </div>
+    <div class="top-controls">
+      <label class="inline">Planner <select id="algo"></select></label>
+      <button class="btn primary" id="btnStep">Step +1</button>
+      <button class="btn success" id="btnPlay">Auto-Play</button>
+      <button class="btn danger" id="btnReset">Reset</button>
+      <div class="pill" id="timerPill"><span class="dot"></span><span id="timerText">0.3s</span></div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="card map-card">
+      <div class="card-bar">
+        <span class="muted">Top-down view</span>
+        <div class="event" id="event">Loading the instance ...</div>
+      </div>
+      <div class="canvas-wrap"><canvas id="map"></canvas></div>
+      <div class="legend">
+        <span><i class="sw road"></i><b id="lgRoad">Road</b></span>
+        <span><i class="sw grass"></i><b id="lgGrass">Grass</b></span>
+        <span><i class="sw mud"></i><b id="lgMud">Mud</b></span>
+        <span><i class="sw ford"></i><b id="lgFord">Ford</b></span>
+        <span><i class="sw wall"></i>Blocked</span>
+        <span><i class="sw toll"></i>Toll gate</span>
+        <span><i class="sw oneway"></i>One-way</span>
+        <span><i class="sw depot"></i>Depot</span>
+        <span><i class="sw stop"></i>Stops</span>
+        <span><i class="sw agent"></i>Vehicle</span>
+        <span><i class="sw plan"></i>Plan</span>
+        <span><i class="sw slip"></i>Slip</span>
+        <span class="hover" id="hover">hover a cell</span>
+      </div>
+    </section>
+
+    <aside class="card side-card">
+      <nav class="tabs">
+        <button class="tab active" data-tab="live">Live</button>
+        <button class="tab" data-tab="viva">Viva (OEL)</button>
+        <button class="tab" data-tab="compare">Compare</button>
+        <button class="tab" data-tab="summary">Summary</button>
+      </nav>
+
+      <div class="pane active" id="pane-live">
+        <div class="metrics">
+          <div class="metric"><span class="m-label">Move (t)</span><span class="m-val" id="mStep">0</span></div>
+          <div class="metric"><span class="m-label">Cost so far</span><span class="m-val" id="mCost">0</span></div>
+          <div class="metric"><span class="m-label">Delivered</span><span class="m-val good" id="mDelivered">0 / 0</span></div>
+          <div class="metric"><span class="m-label">Toll budget left</span><span class="m-val" id="mBudget">-</span></div>
+          <div class="metric"><span class="m-label">Slips</span><span class="m-val bad" id="mSlips">0</span></div>
+          <div class="metric"><span class="m-label">Replans</span><span class="m-val" id="mReplans">0</span></div>
+          <div class="metric"><span class="m-label">First plan cost</span><span class="m-val" id="mPlanCost">-</span></div>
+          <div class="metric"><span class="m-label">Expanded nodes</span><span class="m-val" id="mNodes">-</span></div>
+        </div>
+        <div class="note" id="planNote"><strong>Plan</strong>-</div>
+        <div class="log" id="log"></div>
+      </div>
+
+      <div class="pane" id="pane-viva">
+        <div class="form">
+          <label class="full">Depot / start (row,col)<input type="text" id="pStart" /></label>
+          <label class="full">Delivery stops (row,col; row,col; ...)<input type="text" id="pStops" /></label>
+          <label class="check full"><input type="checkbox" id="pOneway" /> Twist: One-way streets</label>
+          <label class="check full"><input type="checkbox" id="pTolls" /> Twist: Toll gates + toll budget</label>
+          <label class="check full"><input type="checkbox" id="pDrag" /> Twist: Payload drag (own third twist)</label>
+          <label>Twist seed<input type="text" id="pSeed" /></label>
+          <label>Timer (s)<input type="number" id="pTimer" min="0" max="5" step="0.05" /></label>
+          <label>Slip prob: <b id="vSlip"></b><input type="range" id="pSlip" min="0" max="0.5" step="0.01" /></label>
+          <label>Weighted A* w: <b id="vWeight"></b><input type="range" id="pWeight" min="1" max="4" step="0.1" /></label>
+          <label>One-way share: <b id="vOneway"></b><input type="range" id="pOnewayFrac" min="0" max="0.4" step="0.01" /></label>
+          <label>Toll share: <b id="vToll"></b><input type="range" id="pTollFrac" min="0" max="0.1" step="0.005" /></label>
+          <label>Payload drag &alpha;: <b id="vAlpha"></b><input type="range" id="pAlpha" min="0" max="0.5" step="0.01" /></label>
+          <label>Toll budget (blank = auto)<input type="text" id="pBudget" /></label>
+          <label>Road cost<input type="number" id="tRoad" min="0.5" step="0.5" /></label>
+          <label>Grass cost<input type="number" id="tGrass" min="0.5" step="0.5" /></label>
+          <label>Mud cost<input type="number" id="tMud" min="0.5" step="0.5" /></label>
+          <label>Ford cost<input type="number" id="tFord" min="0.5" step="0.5" /></label>
+          <label>Slip seed<input type="number" id="pExecSeed" min="0" step="1" /></label>
+          <label>Node limit<input type="number" id="pNodeLimit" min="1000" step="1000" /></label>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="btnApply">Apply &amp; Replan</button>
+          <button class="btn secondary" id="btnReroll">New slips</button>
+          <button class="btn danger" id="btnDefaults">Defaults</button>
+        </div>
+        <div class="note"><strong>Tip</strong>Shift+click a cell on the map to copy its row,col into the stops box. A stop or depot
+          on a blocked cell is turned into road, as in <code>city.load_instance</code>.</div>
+      </div>
+
+      <div class="pane" id="pane-compare">
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn primary" id="btnCompare">Run every algorithm</button>
+        </div>
+        <table class="table" id="cmpTable"></table>
+        <div class="note"><strong>Reading the table</strong>* marks the cheapest cost found. All algorithms run on the
+          city currently set in the Viva tab; the routes are drawn on the map.</div>
+      </div>
+
+      <div class="pane" id="pane-summary">
+        <div id="summary" class="summary">Loading results/results.json ...</div>
+      </div>
+    </aside>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

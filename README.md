@@ -41,6 +41,25 @@ python run_all.py --quick --set terrain.grass=2 --set budget=10   # several at o
 Other options: `--scenarios N` (default 20), `--node-limit N` (IDS/DLS node cap, default 3,000,000),
 `--out DIR`.
 
+## Web frontend (top-down map and parameter panel)
+
+```
+python webapp.py        # opens http://127.0.0.1:8000 in the browser (Ctrl+C to stop)
+```
+
+A local Python server (standard library only) runs the searches; the page in `web/` only draws.
+Everything comes from this repo's own instance (`oel_instance.py` with our CMS ID).
+
+- **Top bar:** planner (A* with PDT or Manhattan, Weighted A*, Greedy, UCS, BFS, IDS, simple reflex agent),
+  **Step +1**, **Auto-Play** and **Reset** to drive the vehicle along its plan.
+- **Live:** move, cost so far, stops delivered, toll budget left, slips, replans, plan cost and nodes expanded.
+  With the slip probability above 0 the vehicle sometimes slides to another cell and replans from there.
+- **Viva (OEL):** depot, stops, the three twists (one-way streets, toll gates + budget, payload drag) with
+  their settings, twist seed, terrain costs, slip probability, Weighted A* weight, node limit.
+  **Apply & Replan**, **New slips** (next slip seed) and **Defaults**. Shift+click a map cell to add it as a stop.
+- **Compare:** every algorithm on the same city, with all routes drawn on the map.
+- **Summary:** the main tables from `results/results.json`.
+
 ## What is where
 
 | File | Contents |
@@ -52,6 +71,7 @@ Other options: `--scenarios N` (default 20), `--node-limit N` (IDS/DLS node cap,
 | `agents.py` | Simple reflex agent used to show why a reflex agent fails here. |
 | `viz.py` | Map and route drawing (matplotlib). |
 | `cli.py` | `--set` parsing. |
+| `webapp.py`, `web/` | Web frontend: local server plus a top-down map page with the parameter panel. |
 | `run_all.py` | Reproduces every table and figure in the report. |
 
 ## Results in one paragraph
